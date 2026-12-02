@@ -2,7 +2,7 @@ import Head from 'next/head'
 import ofertas from '../data/ofertas.json'
 import styles from '../styles/ofertas.module.css'
 
-const NOMES = { mercadolivre: 'Mercado Livre', shopee: 'Shopee' }
+const NOMES = { mercadolivre: 'Mercado Livre' }
 
 const brl = (v) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v)

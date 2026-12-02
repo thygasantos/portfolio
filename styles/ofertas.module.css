@@ -28,10 +28,6 @@
 .title { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 800; }
 .title span { background: linear-gradient(90deg, #f7a325, #ee4d2d); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sub { color: var(--muted); max-width: 54ch; margin: 0 0 26px; font-size: 16px; line-height: 1.55; }
-.filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
-.filtro { border: 1px solid var(--border); background: transparent; color: var(--fg); padding: 8px 15px; border-radius: 999px; font-size: 14px; cursor: pointer; font-family: inherit; }
-.filtro:hover { border-color: var(--fg); }
-.filtroAtivo { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 16px; }
 .card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.09); }
