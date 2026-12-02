@@ -12,11 +12,6 @@ const pctDesconto = (preco, antigo) => {
 export default function Ofertas() {
   return (
     <div className={styles.embed}>
-      <p className={styles.sub}>
-        Produtos escolhidos a dedo, com preco conferido. Os links sao de
-        afiliado: voce paga o mesmo e eu recebo uma pequena comissao.
-      </p>
-
       {ofertas.length === 0 ? (
         <div className={styles.empty}>Nenhuma oferta aqui ainda. Volte em breve.</div>
       ) : (
