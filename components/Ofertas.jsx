@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ofertas from '../data/ofertas.json'
 import styles from '../styles/ofertas.module.css'
 
@@ -11,12 +11,17 @@ const pct = (preco, antigo) => {
 }
 
 const CATEGORIAS = [
-  { id: 'fones', nome: 'Fones', teste: /fone|headset|buds|airpods/i },
-  { id: 'smartwatch', nome: 'Smartwatch', teste: /smartwatch|rel[oó]gio inteligente|watch/i },
-  { id: 'som', nome: 'Som', teste: /caixa de som|caixa som|caixinha|alto-falante|boombox/i },
-  { id: 'cozinha', nome: 'Cozinha', teste: /air fryer|fritadeira|panela|caçarola|utens[ií]lios|forno/i },
-  { id: 'iluminacao', nome: 'Iluminação', teste: /lumin|holofote|poste solar/i },
-  { id: 'acessorios', nome: 'Acessórios', teste: /carregador|mochila|garrafa|copo|bolsa|t[eê]nis/i }
+  { id: 'fones', nome: 'Fones', teste: /fone|headset|buds|airpods|earbud/i },
+  { id: 'smartwatch', nome: 'Smartwatch', teste: /smartwatch|rel[oó]gio inteligente|smart watch|watch fit|galaxy watch|apple watch/i },
+  { id: 'som', nome: 'Som', teste: /caixa de som|caixinha|alto-falante|boombox|soundbar|microfone|home theater/i },
+  { id: 'cozinha', nome: 'Cozinha', teste: /air fryer|fritadeira|panela|caçarola|utens[ií]lios|forno|cafeteira|liquidificador|sanduicheira|churrasqueira|mixer|processador|cozinha/i },
+  { id: 'iluminacao', nome: 'Iluminação', teste: /lumin|holofote|poste solar|abajur|\bled\b/i },
+  { id: 'casa', nome: 'Casa', teste: /aspirador|rob[oô]|cama|len[cç]ol|toalha|organizador|tapete|cortina|colch[aã]o|jogo de mesa|banho/i },
+  { id: 'tech', nome: 'Tech', teste: /teclado|mouse|monitor|notebook|tablet|power ?bank|carregador|webcam|\bssd\b|hd externo|cadeira gamer|celular|smartphone/i },
+  { id: 'beleza', nome: 'Beleza', teste: /perfume|secador|prancha|alisador|maquiagem|creme|shampoo|barbeador|escova/i },
+  { id: 'moda', nome: 'Moda', teste: /t[eê]nis|mochila|bolsa|[oó]culos|rel[oó]gio|mala|bon[eé]|camiseta|cal[cç]a|vestido/i },
+  { id: 'ferramentas', nome: 'Ferramentas', teste: /furadeira|parafusadeira|chave de fenda|kit ferramentas|serra|esmerilhadeira|catraca|ferramenta/i },
+  { id: 'brinquedos', nome: 'Brinquedos', teste: /brinquedo|lego|boneca|carrinho|quebra-cabe|educativo/i }
 ]
 
 const categoriaDe = (titulo) => {
@@ -35,6 +40,22 @@ const grupos = CATEGORIAS.map((c) => ({
 const outros = lista.filter((o) => o.categoria === 'outros')
 if (outros.length) {
   grupos.push({ id: 'outros', nome: 'Mais', itens: outros })
+}
+
+const poolDestaques = [...lista]
+  .filter((o) => pct(o.preco, o.precoAntigo) !== null)
+  .sort((a, b) => pct(b.preco, b.precoAntigo) - pct(a.preco, a.precoAntigo))
+  .slice(0, 24)
+
+const embaralhar = (arr) => {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const t = a[i]
+    a[i] = a[j]
+    a[j] = t
+  }
+  return a
 }
 
 function Cartao({ o, big }) {
@@ -68,12 +89,16 @@ function Cartao({ o, big }) {
 
 export default function Ofertas() {
   const [ativo, setAtivo] = useState('todas')
+  const [destaques, setDestaques] = useState(poolDestaques.slice(0, 6))
 
-  const destaques =
-    ativo === 'todas' ? lista.filter((o) => o.destaque).slice(0, 6) : []
+  useEffect(() => {
+    setDestaques(embaralhar(poolDestaques).slice(0, 6))
+  }, [])
+
+  const destaqueIds = new Set(destaques.map((o) => o.id))
   const grade =
     ativo === 'todas'
-      ? lista.filter((o) => !o.destaque)
+      ? lista.filter((o) => !destaqueIds.has(o.id))
       : lista.filter((o) => o.categoria === ativo)
   const total = ativo === 'todas' ? lista.length : grade.length
   const titulo =
@@ -131,7 +156,7 @@ export default function Ofertas() {
         ))}
       </div>
 
-      {destaques.length ? (
+      {ativo === 'todas' && destaques.length ? (
         <>
           <div className={styles.head}>
             <h3 className={styles.headTitle}>Destaques</h3>
