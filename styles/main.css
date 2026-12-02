@@ -68,7 +68,6 @@ img.next-image {
 html {
   background-color: #ffffff;
   color-scheme: light;
-  transition: background-color 0.2s ease;
 }
 html.dark {
   background-color: #0d0d12;
