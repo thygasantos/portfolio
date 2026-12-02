@@ -63,3 +63,46 @@ img.next-image {
 .nav-line .nav-link {
   color: #69778c;
 }
+
+/* Tema claro/escuro */
+html {
+  background-color: #ffffff;
+  color-scheme: light;
+  transition: background-color 0.2s ease;
+}
+html.dark {
+  background-color: #0d0d12;
+  color-scheme: dark;
+}
+
+.dark .prose a {
+  color: #6cb6ff;
+}
+.dark .nav-line .nav-link {
+  color: #a1a1aa;
+}
+.dark .prose hr {
+  border-color: #2a2a35;
+}
+.dark .prose blockquote {
+  border-left-color: #2a2a35;
+  color: #d1d5db;
+}
+
+.nav-line [aria-label='Toggle Dark Mode'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+  padding: 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  line-height: 0;
+  opacity: 0.8;
+  vertical-align: middle;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.nav-line [aria-label='Toggle Dark Mode']:hover {
+  opacity: 1;
+  transform: rotate(-12deg);
+}

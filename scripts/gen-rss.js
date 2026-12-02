@@ -3,11 +3,15 @@ const path = require('path')
 const RSS = require('rss')
 const matter = require('gray-matter')
 
+const SITE = 'https://thyagosantos.vercel.app'
+
 async function generate() {
   const feed = new RSS({
     title: 'Thyago Santos',
-    site_url: '#',
-    feed_url: '#'
+    description: 'Portfólio e ofertas de Thyago Santos',
+    site_url: SITE,
+    feed_url: SITE + '/feed.xml',
+    language: 'pt-BR'
   })
 
   const posts = await fs.readdir(path.join(__dirname, '..', 'pages', 'posts'))
@@ -26,7 +30,7 @@ async function generate() {
         url: '/posts/' + name.replace(/\.mdx?/, ''),
         date: frontmatter.data.date,
         description: frontmatter.data.description,
-        categories: frontmatter.data.tag.split(', '),
+        categories: frontmatter.data.tag ? frontmatter.data.tag.split(', ') : [],
         author: frontmatter.data.author
       })
     })
@@ -34,7 +38,7 @@ async function generate() {
 
   allPosts.sort((a, b) => new Date(b.date) - new Date(a.date))
   allPosts.forEach((post) => {
-      feed.item(post)
+    feed.item(post)
   })
   await fs.writeFile('./public/feed.xml', feed.xml({ indent: true }))
 }

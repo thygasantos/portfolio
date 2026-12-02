@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import ofertas from '../data/ofertas.json'
 import styles from '../styles/ofertas.module.css'
 
@@ -7,6 +8,33 @@ const brl = (v) =>
 const pct = (preco, antigo) => {
   if (!antigo || antigo <= preco) return null
   return Math.round((1 - preco / antigo) * 100)
+}
+
+const CATEGORIAS = [
+  { id: 'fones', nome: 'Fones', teste: /fone|headset|buds|airpods/i },
+  { id: 'smartwatch', nome: 'Smartwatch', teste: /smartwatch|rel[oó]gio inteligente|watch/i },
+  { id: 'som', nome: 'Som', teste: /caixa de som|caixa som|caixinha|alto-falante|boombox/i },
+  { id: 'cozinha', nome: 'Cozinha', teste: /air fryer|fritadeira|panela|caçarola|utens[ií]lios|forno/i },
+  { id: 'iluminacao', nome: 'Iluminação', teste: /lumin|holofote|poste solar/i },
+  { id: 'acessorios', nome: 'Acessórios', teste: /carregador|mochila|garrafa|copo|bolsa|t[eê]nis/i }
+]
+
+const categoriaDe = (titulo) => {
+  const achou = CATEGORIAS.find((c) => c.teste.test(titulo))
+  return achou ? achou.id : 'outros'
+}
+
+const lista = ofertas.map((o) => ({ ...o, categoria: categoriaDe(o.titulo) }))
+
+const grupos = CATEGORIAS.map((c) => ({
+  id: c.id,
+  nome: c.nome,
+  itens: lista.filter((o) => o.categoria === c.id)
+})).filter((g) => g.itens.length > 0)
+
+const outros = lista.filter((o) => o.categoria === 'outros')
+if (outros.length) {
+  grupos.push({ id: 'outros', nome: 'Mais', itens: outros })
 }
 
 function Cartao({ o, big }) {
@@ -39,10 +67,24 @@ function Cartao({ o, big }) {
 }
 
 export default function Ofertas() {
-  const destaques = ofertas.filter((o) => o.destaque).slice(0, 6)
-  const resto = ofertas.filter((o) => !o.destaque)
-  const maior = ofertas.reduce((m, o) => Math.max(m, pct(o.preco, o.precoAntigo) || 0), 0)
-  const comFrete = ofertas.filter((o) => o.frete).length
+  const [ativo, setAtivo] = useState('todas')
+
+  const destaques =
+    ativo === 'todas' ? lista.filter((o) => o.destaque).slice(0, 6) : []
+  const grade =
+    ativo === 'todas'
+      ? lista.filter((o) => !o.destaque)
+      : lista.filter((o) => o.categoria === ativo)
+  const total = ativo === 'todas' ? lista.length : grade.length
+  const titulo =
+    ativo === 'todas'
+      ? 'Todas as ofertas'
+      : grupos.find((g) => g.id === ativo).nome
+  const maior = lista.reduce(
+    (m, o) => Math.max(m, pct(o.preco, o.precoAntigo) || 0),
+    0
+  )
+  const comFrete = lista.filter((o) => o.frete).length
 
   return (
     <div className={styles.embed}>
@@ -56,7 +98,7 @@ export default function Ofertas() {
         </p>
         <div className={styles.stats}>
           <span className={styles.stat}>
-            <b>{ofertas.length}</b> ofertas
+            <b>{lista.length}</b> ofertas
           </span>
           <span className={styles.stat}>
             ate <b>{maior}% off</b>
@@ -66,6 +108,28 @@ export default function Ofertas() {
           </span>
         </div>
       </section>
+
+      <div className={styles.filtros}>
+        <button
+          type="button"
+          aria-pressed={ativo === 'todas'}
+          onClick={() => setAtivo('todas')}
+          className={ativo === 'todas' ? styles.filtroAtivo : styles.filtro}
+        >
+          Todas <b>{lista.length}</b>
+        </button>
+        {grupos.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            aria-pressed={ativo === g.id}
+            onClick={() => setAtivo(g.id)}
+            className={ativo === g.id ? styles.filtroAtivo : styles.filtro}
+          >
+            {g.nome} <b>{g.itens.length}</b>
+          </button>
+        ))}
+      </div>
 
       {destaques.length ? (
         <>
@@ -82,11 +146,13 @@ export default function Ofertas() {
       ) : null}
 
       <div className={styles.head}>
-        <h3 className={styles.headTitle}>Todas as ofertas</h3>
-        <span className={styles.headNote}>atualizado em dez/2026</span>
+        <h3 className={styles.headTitle}>{titulo}</h3>
+        <span className={styles.headNote}>
+          {total} ofertas · atualizado em dez/2026
+        </span>
       </div>
       <div className={styles.grid}>
-        {resto.map((o) => (
+        {grade.map((o) => (
           <Cartao key={o.id} o={o} />
         ))}
       </div>
