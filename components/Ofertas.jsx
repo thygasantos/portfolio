@@ -13,12 +13,12 @@ const pct = (preco, antigo) => {
 const CATEGORIAS = [
   { id: 'fones', nome: 'Fones', teste: /fone|headset|buds|airpods|earbud/i },
   { id: 'smartwatch', nome: 'Smartwatch', teste: /smartwatch|rel[oó]gio inteligente|smart watch|watch fit|galaxy watch|apple watch/i },
-  { id: 'som', nome: 'Som', teste: /caixa de som|caixinha|alto-falante|boombox|soundbar|microfone|home theater/i },
-  { id: 'cozinha', nome: 'Cozinha', teste: /air fryer|fritadeira|panela|caçarola|utens[ií]lios|forno|cafeteira|liquidificador|sanduicheira|churrasqueira|mixer|processador|cozinha/i },
-  { id: 'iluminacao', nome: 'Iluminação', teste: /lumin|holofote|poste solar|abajur|\bled\b/i },
-  { id: 'casa', nome: 'Casa', teste: /aspirador|rob[oô]|cama|len[cç]ol|toalha|organizador|tapete|cortina|colch[aã]o|jogo de mesa|banho/i },
-  { id: 'tech', nome: 'Tech', teste: /teclado|mouse|monitor|notebook|tablet|power ?bank|carregador|webcam|\bssd\b|hd externo|cadeira gamer|celular|smartphone/i },
-  { id: 'beleza', nome: 'Beleza', teste: /perfume|secador|prancha|alisador|maquiagem|creme|shampoo|barbeador|escova/i },
+  { id: 'som', nome: 'Som', teste: /caixa som|caixa de som|caixinha|alto-falante|boombox|soundbar|microfone|home theater/i },
+  { id: 'cozinha', nome: 'Cozinha', teste: /airfryer|air fryer|fritadeira|panela|caçarola|utens[ií]lios|forno|cafeteira|liquidificador|sanduicheira|churrasqueira|mixer|processador|cozinha/i },
+  { id: 'iluminacao', nome: 'Iluminação', teste: /lumin|holofote|poste solar|abajur|led/i },
+  { id: 'casa', nome: 'Casa', teste: /aspirador|rob[oô]|cama|len[cç]ol|toalha|organizador|tapete|cortina|colch[aã]o|garrafa|copo|cadeira|banho/i },
+  { id: 'tech', nome: 'Tech', teste: /teclado|mouse|monitor|notebook|tablet|power ?bank|carregador|webcam|ssd|hd externo|cadeira gamer|celular|smartphone/i },
+  { id: 'beleza', nome: 'Beleza', teste: /perfume|edp|eau de parfum|lattafa|col[oô]nia|secador|prancha|alisador|maquiagem|creme|shampoo|barbeador|escova/i },
   { id: 'moda', nome: 'Moda', teste: /t[eê]nis|mochila|bolsa|[oó]culos|rel[oó]gio|mala|bon[eé]|camiseta|cal[cç]a|vestido/i },
   { id: 'ferramentas', nome: 'Ferramentas', teste: /furadeira|parafusadeira|chave de fenda|kit ferramentas|serra|esmerilhadeira|catraca|ferramenta/i },
   { id: 'brinquedos', nome: 'Brinquedos', teste: /brinquedo|lego|boneca|carrinho|quebra-cabe|educativo/i }
