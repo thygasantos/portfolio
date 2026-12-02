@@ -1,13 +1,6 @@
 import Head from 'next/head'
-import { useState } from 'react'
 import ofertas from '../data/ofertas.json'
 import styles from '../styles/ofertas.module.css'
-
-const FILTROS = [
-  { id: 'todas', nome: 'Todas' },
-  { id: 'mercadolivre', nome: 'Mercado Livre' },
-  { id: 'shopee', nome: 'Shopee' }
-]
 
 const NOMES = { mercadolivre: 'Mercado Livre', shopee: 'Shopee' }
 
@@ -20,16 +13,13 @@ const pctDesconto = (preco, antigo) => {
 }
 
 export default function OfertasPage() {
-  const [filtro, setFiltro] = useState('todas')
-  const lista = ofertas.filter((o) => filtro === 'todas' || o.loja === filtro)
-
   return (
     <div className={styles.page}>
       <Head>
         <title>Ofertas | Thyago Santos</title>
         <meta
           name="description"
-          content="Selecao de ofertas com links de afiliado do Mercado Livre e da Shopee."
+          content="Selecao de ofertas com links de afiliado do Mercado Livre."
         />
       </Head>
       <main className={styles.wrap}>
@@ -48,29 +38,13 @@ export default function OfertasPage() {
           afiliado: voce paga o mesmo e eu recebo uma pequena comissao.
         </p>
 
-        <div className={styles.filtros}>
-          {FILTROS.map((f) => (
-            <button
-              key={f.id}
-              onClick={() => setFiltro(f.id)}
-              className={
-                filtro === f.id
-                  ? styles.filtro + ' ' + styles.filtroAtivo
-                  : styles.filtro
-              }
-            >
-              {f.nome}
-            </button>
-          ))}
-        </div>
-
-        {lista.length === 0 ? (
+        {ofertas.length === 0 ? (
           <div className={styles.empty}>
             Nenhuma oferta aqui ainda. Volte em breve.
           </div>
         ) : (
           <div className={styles.grid}>
-            {lista.map((o) => {
+            {ofertas.map((o) => {
               const d = pctDesconto(o.preco, o.precoAntigo)
               return (
                 <a
