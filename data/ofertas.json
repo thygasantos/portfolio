@@ -1,0 +1,68 @@
+[
+  {
+    "id": "exemplo-1",
+    "loja": "mercadolivre",
+    "titulo": "Fone Bluetooth TWS com cancelamento de ruido",
+    "preco": 129.9,
+    "precoAntigo": 219.9,
+    "imagem": "",
+    "emoji": "🎧",
+    "link": "https://www.mercadolivre.com.br",
+    "exemplo": true
+  },
+  {
+    "id": "exemplo-2",
+    "loja": "shopee",
+    "titulo": "Smartwatch com chamadas e monitor cardiaco",
+    "preco": 89.9,
+    "precoAntigo": 159.9,
+    "imagem": "",
+    "emoji": "⌚",
+    "link": "https://shopee.com.br",
+    "exemplo": true
+  },
+  {
+    "id": "exemplo-3",
+    "loja": "mercadolivre",
+    "titulo": "Air fryer 4L digital antiaderente",
+    "preco": 299,
+    "precoAntigo": 449,
+    "imagem": "",
+    "emoji": "🍟",
+    "link": "https://www.mercadolivre.com.br",
+    "exemplo": true
+  },
+  {
+    "id": "exemplo-4",
+    "loja": "shopee",
+    "titulo": "Kit 3 camisetas basicas algodao premium",
+    "preco": 59.9,
+    "precoAntigo": 99.9,
+    "imagem": "",
+    "emoji": "👕",
+    "link": "https://shopee.com.br",
+    "exemplo": true
+  },
+  {
+    "id": "exemplo-5",
+    "loja": "mercadolivre",
+    "titulo": "Teclado mecanico RGB switch blue",
+    "preco": 179.9,
+    "precoAntigo": 259.9,
+    "imagem": "",
+    "emoji": "⌨️",
+    "link": "https://www.mercadolivre.com.br",
+    "exemplo": true
+  },
+  {
+    "id": "exemplo-6",
+    "loja": "shopee",
+    "titulo": "Organizador de cozinha 5 pecas",
+    "preco": 39.9,
+    "precoAntigo": 69.9,
+    "imagem": "",
+    "emoji": "🧺",
+    "link": "https://shopee.com.br",
+    "exemplo": true
+  }
+]
