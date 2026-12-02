@@ -52,8 +52,7 @@ export default function Ofertas() {
           Presentes que valem <span>o clique</span>
         </h2>
         <p className={styles.heroText}>
-          Casa, iluminacao, viagem e tecnologia com desconto conferido no
-          Mercado Livre. Escolha, clique e compre direto na loja.
+          Presentes, tecnologia, cozinha e casa com desconto conferido no Mercado Livre. Escolha, clique e compre direto na loja.
         </p>
         <div className={styles.stats}>
           <span className={styles.stat}>
