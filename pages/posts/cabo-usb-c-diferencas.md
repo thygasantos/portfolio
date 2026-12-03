@@ -1,7 +1,7 @@
 ---
-title: Cabo USB-C: diferenças que você precisa conhecer antes de comprar
+title: "Cabo USB-C: diferenças que você precisa conhecer antes de comprar"
 date: 2026/12/03
-description: Entenda a diferença entre potência, velocidade, carregamento e vídeo antes de escolher um cabo USB-C.
+description: "Entenda a diferença entre potência, velocidade, carregamento e vídeo antes de escolher um cabo USB-C."
 tag: tecnologia
 author: Thyago Santos
 ---
