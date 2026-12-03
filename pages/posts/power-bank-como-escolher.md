@@ -1,7 +1,7 @@
 ---
-title: Power bank: como escolher capacidade e segurança
+title: "Power bank: como escolher capacidade e segurança"
 date: 2026/12/03
-description: Aprenda a escolher um power bank pela capacidade, potência, compatibilidade e segurança antes de comprar.
+description: "Aprenda a escolher um power bank pela capacidade, potência, compatibilidade e segurança antes de comprar."
 tag: tecnologia
 author: Thyago Santos
 ---
