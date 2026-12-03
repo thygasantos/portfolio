@@ -1,7 +1,7 @@
 ---
-title: TV Smart: como escolher o modelo certo
+title: "TV Smart: como escolher o modelo certo"
 date: 2026/12/03
-description: Veja o que realmente importa antes de comprar uma TV Smart: imagem, sistema, HDMI, som, jogos e atualizações.
+description: "Veja o que realmente importa antes de comprar uma TV Smart: imagem, sistema, HDMI, som, jogos e atualizações."
 tag: tecnologia
 author: Thyago Santos
 ---
