@@ -1,25 +1,31 @@
 import { useState } from 'react'
 import Head from 'next/head'
-import ofertas from '../data/ofertas.json'
+import {
+  brl,
+  comDescontoOfertas,
+  gruposOfertas,
+  pct,
+  statsOfertas
+} from '../lib/ofertas'
 import styles from '../styles/links.module.css'
 
-const brl = (v) =>
-  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v)
-
-const pct = (preco, antigo) => {
-  if (!antigo || antigo <= preco) return null
-  return Math.round((1 - preco / antigo) * 100)
-}
-
-const comDesconto = ofertas.filter((o) => pct(o.preco, o.precoAntigo) !== null)
-const destaques = [...comDesconto]
-  .sort((a, b) => pct(b.preco, b.precoAntigo) - pct(a.preco, a.precoAntigo))
-  .slice(0, 4)
-const maior = comDesconto.reduce(
-  (m, o) => Math.max(m, pct(o.preco, o.precoAntigo) || 0),
-  0
+const ordenadas = [...comDescontoOfertas].sort(
+  (a, b) => pct(b.preco, b.precoAntigo) - pct(a.preco, a.precoAntigo)
 )
-const comFrete = ofertas.filter((o) => o.frete).length
+
+const destaques = []
+const catsVistas = new Set()
+for (const o of ordenadas) {
+  if (!catsVistas.has(o.categoria)) {
+    catsVistas.add(o.categoria)
+    destaques.push(o)
+  }
+  if (destaques.length === 4) break
+}
+for (const o of ordenadas) {
+  if (destaques.length >= 4) break
+  if (!destaques.some((d) => d.id === o.id)) destaques.push(o)
+}
 
 const SITE = 'https://thyagosantos.vercel.app'
 const SHARE = SITE + '/links'
@@ -31,15 +37,32 @@ const tg =
   encodeURIComponent(SHARE) +
   '&text=' +
   encodeURIComponent(TEXTO)
+const xShare =
+  'https://twitter.com/intent/tweet?text=' +
+  encodeURIComponent(TEXTO) +
+  '&url=' +
+  encodeURIComponent(SHARE)
 
 const SOCIAIS = [
   { nome: 'Ofertas', nota: 'curadoria atualizada', href: '/ofertas' },
   { nome: 'Blog', nota: 'tecnologia e informação', href: '/posts' },
   { nome: 'ON-APP', nota: 'projeto', href: 'https://onapp.vercel.app' },
-  { nome: 'Match-Three', nota: 'jogo', href: 'https://match-three-blueprint.vercel.app/' },
+  {
+    nome: 'Match-Three',
+    nota: 'jogo',
+    href: 'https://match-three-blueprint.vercel.app/'
+  },
   { nome: 'GitHub', nota: '@thygasantos', href: 'https://github.com/thygasantos' },
-  { nome: 'Instagram', nota: '@thyagomsantos', href: 'https://instagram.com/thyagomsantos' },
-  { nome: 'X / Twitter', nota: '@thyagomsantos', href: 'https://twitter.com/thyagomsantos' }
+  {
+    nome: 'Instagram',
+    nota: '@thyagomsantos',
+    href: 'https://instagram.com/thyagomsantos'
+  },
+  {
+    nome: 'X / Twitter',
+    nota: '@thyagomsantos',
+    href: 'https://twitter.com/thyagomsantos'
+  }
 ]
 
 export default function Links() {
@@ -64,15 +87,20 @@ export default function Links() {
           name="description"
           content="Curadoria de ofertas do Mercado Livre com desconto conferido: tecnologia, casa e presentes. Portfólio de Thyago Santos."
         />
-        <meta property="og:title" content="Thyago Santos — ofertas com desconto conferido" />
+        <meta property="og:site_name" content="Thyago Santos" />
+        <meta
+          property="og:title"
+          content="Thyago Santos — ofertas com desconto conferido"
+        />
         <meta
           property="og:description"
-          content="240 ofertas selecionadas no Mercado Livre, com preço atual e preço anterior para comparar."
+          content={`${statsOfertas.total} ofertas selecionadas no Mercado Livre, com até ${statsOfertas.maior}% off e preço anterior para comparar.`}
         />
         <meta property="og:url" content={SHARE} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={SITE + '/18157066~2.png'} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={SITE + '/18157066~2.png'} />
       </Head>
 
       <section className={styles.hero}>
@@ -81,12 +109,12 @@ export default function Links() {
           <h1 className={styles.title}>Thyago Santos</h1>
           <p className={styles.lead}>
             Tecnologia, casa e presentes escolhidos por desconto real no Mercado
-            Livre. Cada oferta entra com foto, preço atual e preço anterior — sem
-            "desconto de vitrine".
+            Livre. Cada oferta entra com foto, preço atual e preço anterior —
+            sem &ldquo;desconto de vitrine&rdquo;.
           </p>
           <div className={styles.actions}>
             <a className={styles.primary} href="/ofertas">
-              Ver as {ofertas.length} ofertas →
+              Ver as {statsOfertas.total} ofertas →
             </a>
             <a className={styles.ghost} href="/posts">
               Ler o blog
@@ -94,13 +122,13 @@ export default function Links() {
           </div>
           <div className={styles.stats}>
             <span className={styles.stat}>
-              <b>{ofertas.length}</b> ofertas
+              <b>{statsOfertas.total}</b> ofertas
             </span>
             <span className={styles.stat}>
-              até <b>{maior}% off</b>
+              até <b>{statsOfertas.maior}% off</b>
             </span>
             <span className={styles.stat}>
-              <b>{comFrete}</b> com frete grátis
+              <b>{statsOfertas.comFrete}</b> com frete grátis
             </span>
           </div>
         </div>
@@ -123,7 +151,7 @@ export default function Links() {
 
       <div className={styles.head}>
         <h2 className={styles.headTitle}>Destaques de hoje</h2>
-        <span className={styles.headNote}>maiores descontos da lista</span>
+        <span className={styles.headNote}>maiores descontos por categoria</span>
       </div>
       <div className={styles.deals}>
         {destaques.map((o) => {
@@ -139,6 +167,9 @@ export default function Links() {
               <div className={styles.dealThumb}>
                 <img src={o.imagem} alt={o.titulo} loading="lazy" />
                 {d ? <span className={styles.dealOff}>-{d}%</span> : null}
+                {o.frete ? (
+                  <span className={styles.dealFrete}>Frete grátis</span>
+                ) : null}
               </div>
               <div className={styles.dealBody}>
                 <span className={styles.dealName}>{o.titulo}</span>
@@ -148,14 +179,34 @@ export default function Links() {
                     <span className={styles.dealOld}>{brl(o.precoAntigo)}</span>
                   ) : null}
                 </span>
+                <span className={styles.dealCta}>Ver oferta →</span>
               </div>
             </a>
           )
         })}
       </div>
       <a className={styles.more} href="/ofertas">
-        Ver todas as {ofertas.length} ofertas
+        Ver todas as {statsOfertas.total} ofertas
       </a>
+
+      <section className={styles.catWrap}>
+        <div className={styles.catHead}>
+          <h2 className={styles.blockTitle}>Explorar por categoria</h2>
+          <span className={styles.headNote}>abre já filtrado em /ofertas</span>
+        </div>
+        <div className={styles.cats}>
+          {gruposOfertas.map((g) => (
+            <a
+              key={g.id}
+              className={styles.catPill}
+              href={`/ofertas?cat=${g.id}`}
+            >
+              <span>{g.nome}</span>
+              <b>{g.itens.length}</b>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <section className={styles.split}>
         <div>
@@ -180,7 +231,9 @@ export default function Links() {
                 key={s.nome}
                 href={s.href}
                 target={s.href.startsWith('http') ? '_blank' : undefined}
-                rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                rel={
+                  s.href.startsWith('http') ? 'noopener noreferrer' : undefined
+                }
               >
                 <span>{s.nome}</span>
                 <small>{s.nota}</small>
@@ -197,14 +250,32 @@ export default function Links() {
           abre direto no navegador, sem app e sem cadastro.
         </p>
         <div className={styles.shareRow}>
-          <a className={styles.shareBtn} href={wa} target="_blank" rel="noopener noreferrer">
+          <a
+            className={styles.shareBtn}
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             WhatsApp
           </a>
-          <a className={styles.shareBtn} href={tg} target="_blank" rel="noopener noreferrer">
+          <a
+            className={styles.shareBtn}
+            href={tg}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Telegram
           </a>
+          <a
+            className={styles.shareBtn}
+            href={xShare}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            X / Twitter
+          </a>
           <button type="button" className={styles.shareBtn} onClick={copiar}>
-            {copiado ? 'Link copiado' : 'Copiar link'}
+            {copiado ? 'Link copiado ✓' : 'Copiar link'}
           </button>
         </div>
       </section>

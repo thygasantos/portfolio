@@ -13,6 +13,7 @@
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 :global(html.dark) .embed {
+  --bg: #0d0d12;
   --fg: #f2f2f6;
   --muted: #9a9aab;
   --card: #14141c;
@@ -49,18 +50,26 @@
 .dealThumb { position: relative; aspect-ratio: 1 / 1; background: var(--chip); overflow: hidden; }
 .dealThumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dealOff { position: absolute; top: 9px; left: 9px; background: var(--brand); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 7px; border-radius: 7px; }
+.dealFrete { position: absolute; bottom: 9px; left: 9px; background: #00a650; color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
 .dealBody { padding: 11px 12px 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
 .dealName { font-size: 12.8px; line-height: 1.35; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; }
 .dealPrices { display: flex; align-items: baseline; gap: 7px; margin-top: auto; padding-top: 4px; }
 .dealPrice { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
 .dealOld { font-size: 11.5px; color: var(--muted); text-decoration: line-through; }
+.dealCta { margin-top: 6px; text-align: center; padding: 7px 10px; border-radius: 9px; background: var(--chip); color: var(--fg); font-size: 12px; font-weight: 700; border: 1px solid var(--border); }
 .more { margin: 16px auto 0; padding: 13px 20px; border-radius: 12px; background: var(--fg); color: var(--bg); font-weight: 750; font-size: 14px; width: fit-content; }
+.catWrap { margin-top: 38px; }
+.catHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.catPill { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: 13px; font-weight: 600; transition: border-color 0.15s ease, transform 0.15s ease; }
+.catPill:hover { border-color: var(--muted); transform: translateY(-1px); }
+.catPill b { font-size: 11px; color: var(--muted); font-weight: 700; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 44px; }
 .blockTitle { font-size: 17px; font-weight: 800; margin: 0 0 10px; }
 .blockText { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0 0 12px; }
 .bullets { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
 .social { display: flex; flex-direction: column; gap: 8px; }
-.social a { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 12px 14px; color: inherit; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+.social a { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; font-weight: 600; }
 .social a:hover { border-color: var(--muted); }
 .social small { color: var(--muted); font-weight: 500; font-size: 11.5px; }
 .share { margin-top: 40px; border: 1px solid var(--border); border-radius: 18px; padding: 22px; background: var(--chip); }
@@ -78,28 +87,42 @@
   .title { font-size: 30px; }
 }
 
-/* Sobrescreve o azul e o sublinhado que o tema aplica em .prose a */
-.embed .primary,
-.embed .primary:visited {
+/* Sobrescreve .prose a e .dark .prose a do tema em claro e escuro */
+.embed a.primary,
+.embed a.primary:visited,
+:global(html.dark) .embed a.primary,
+:global(html.dark) .embed a.primary:visited {
   color: #ffffff;
   text-decoration: none;
 }
-.embed .ghost,
-.embed .ghost:visited,
-.embed .more,
-.embed .more:visited,
+.embed a.ghost,
+.embed a.ghost:visited,
 .embed .social a,
-.embed .social a:visited {
+.embed .social a:visited,
+.embed a.catPill,
+.embed a.catPill:visited,
+.embed a.shareBtn,
+.embed a.shareBtn:visited,
+.embed a.deal,
+.embed a.deal:visited,
+:global(html.dark) .embed a.ghost,
+:global(html.dark) .embed a.ghost:visited,
+:global(html.dark) .embed .social a,
+:global(html.dark) .embed .social a:visited,
+:global(html.dark) .embed a.catPill,
+:global(html.dark) .embed a.catPill:visited,
+:global(html.dark) .embed a.shareBtn,
+:global(html.dark) .embed a.shareBtn:visited,
+:global(html.dark) .embed a.deal,
+:global(html.dark) .embed a.deal:visited {
   color: var(--fg);
   text-decoration: none;
 }
-.embed .more,
-.embed .more:visited {
+.embed a.more,
+.embed a.more:visited,
+:global(html.dark) .embed a.more,
+:global(html.dark) .embed a.more:visited {
   color: var(--bg);
-}
-.embed .deal,
-.embed .deal:visited {
-  color: inherit;
   text-decoration: none;
 }
 .embed .shareBtn {

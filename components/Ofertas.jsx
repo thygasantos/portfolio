@@ -1,49 +1,18 @@
-import { useEffect, useState } from 'react'
-import ofertas from '../data/ofertas.json'
+import { useEffect, useMemo, useState } from 'react'
+import Head from 'next/head'
+import {
+  brl,
+  comDescontoOfertas,
+  gruposOfertas,
+  listaOfertas,
+  pct,
+  statsOfertas
+} from '../lib/ofertas'
 import styles from '../styles/ofertas.module.css'
 
-const brl = (v) =>
-  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v)
+const SITE = 'https://thyagosantos.vercel.app'
 
-const pct = (preco, antigo) => {
-  if (!antigo || antigo <= preco) return null
-  return Math.round((1 - preco / antigo) * 100)
-}
-
-const CATEGORIAS = [
-  { id: 'fones', nome: 'Fones', teste: /fone|headset|buds|airpods|earbud/i },
-  { id: 'smartwatch', nome: 'Smartwatch', teste: /smartwatch|rel[oó]gio inteligente|smart watch|watch fit|galaxy watch|apple watch/i },
-  { id: 'som', nome: 'Som', teste: /caixa som|caixa de som|caixinha|alto-falante|boombox|soundbar|microfone|home theater/i },
-  { id: 'cozinha', nome: 'Cozinha', teste: /airfryer|air fryer|fritadeira|panela|caçarola|utens[ií]lios|forno|cafeteira|liquidificador|sanduicheira|churrasqueira|mixer|processador|cozinha/i },
-  { id: 'iluminacao', nome: 'Iluminação', teste: /lumin|holofote|poste solar|abajur|led/i },
-  { id: 'casa', nome: 'Casa', teste: /aspirador|rob[oô]|cama|len[cç]ol|toalha|organizador|tapete|cortina|colch[aã]o|garrafa|copo|cadeira|banho/i },
-  { id: 'tech', nome: 'Tech', teste: /teclado|mouse|monitor|notebook|tablet|power ?bank|carregador|webcam|ssd|hd externo|cadeira gamer|celular|smartphone/i },
-  { id: 'beleza', nome: 'Beleza', teste: /perfume|edp|eau de parfum|lattafa|col[oô]nia|secador|prancha|alisador|maquiagem|creme|shampoo|barbeador|escova/i },
-  { id: 'moda', nome: 'Moda', teste: /t[eê]nis|mochila|bolsa|[oó]culos|rel[oó]gio|mala|bon[eé]|camiseta|cal[cç]a|vestido/i },
-  { id: 'ferramentas', nome: 'Ferramentas', teste: /furadeira|parafusadeira|chave de fenda|kit ferramentas|serra|esmerilhadeira|catraca|ferramenta/i },
-  { id: 'brinquedos', nome: 'Brinquedos', teste: /brinquedo|lego|boneca|carrinho|quebra-cabe|educativo/i }
-]
-
-const categoriaDe = (titulo) => {
-  const achou = CATEGORIAS.find((c) => c.teste.test(titulo))
-  return achou ? achou.id : 'outros'
-}
-
-const lista = ofertas.map((o) => ({ ...o, categoria: categoriaDe(o.titulo) }))
-
-const grupos = CATEGORIAS.map((c) => ({
-  id: c.id,
-  nome: c.nome,
-  itens: lista.filter((o) => o.categoria === c.id)
-})).filter((g) => g.itens.length > 0)
-
-const outros = lista.filter((o) => o.categoria === 'outros')
-if (outros.length) {
-  grupos.push({ id: 'outros', nome: 'Mais', itens: outros })
-}
-
-const poolDestaques = [...lista]
-  .filter((o) => pct(o.preco, o.precoAntigo) !== null)
+const poolDestaques = [...comDescontoOfertas]
   .sort((a, b) => pct(b.preco, b.precoAntigo) - pct(a.preco, a.precoAntigo))
   .slice(0, 24)
 
@@ -58,6 +27,12 @@ const embaralhar = (arr) => {
   return a
 }
 
+const normalizar = (texto) =>
+  texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+
 function Cartao({ o, big }) {
   const d = pct(o.preco, o.precoAntigo)
   return (
@@ -70,7 +45,7 @@ function Cartao({ o, big }) {
       <div className={styles.thumb}>
         <img src={o.imagem} alt={o.titulo} loading="lazy" />
         {d ? <span className={styles.desconto}>-{d}%</span> : null}
-        {o.frete ? <span className={styles.frete}>Frete gratis</span> : null}
+        {o.frete ? <span className={styles.frete}>Frete grátis</span> : null}
       </div>
       <div className={styles.body}>
         <span className={styles.loja}>Mercado Livre</span>
@@ -89,47 +64,122 @@ function Cartao({ o, big }) {
 
 export default function Ofertas() {
   const [ativo, setAtivo] = useState('todas')
+  const [busca, setBusca] = useState('')
+  const [ordem, setOrdem] = useState('desconto')
   const [destaques, setDestaques] = useState(poolDestaques.slice(0, 6))
 
   useEffect(() => {
     setDestaques(embaralhar(poolDestaques).slice(0, 6))
+    const params = new URLSearchParams(window.location.search)
+    const cat = params.get('cat')
+    if (cat && gruposOfertas.some((g) => g.id === cat)) {
+      setAtivo(cat)
+    }
   }, [])
 
-  const destaqueIds = new Set(destaques.map((o) => o.id))
-  const grade =
-    ativo === 'todas'
-      ? lista.filter((o) => !destaqueIds.has(o.id))
-      : lista.filter((o) => o.categoria === ativo)
-  const total = ativo === 'todas' ? lista.length : grade.length
-  const titulo =
-    ativo === 'todas'
-      ? 'Todas as ofertas'
-      : grupos.find((g) => g.id === ativo).nome
-  const maior = lista.reduce(
-    (m, o) => Math.max(m, pct(o.preco, o.precoAntigo) || 0),
-    0
+  const selecionarCategoria = (id) => {
+    setAtivo(id)
+    if (typeof window === 'undefined') return
+    const url = new URL(window.location.href)
+    if (id === 'todas') {
+      url.searchParams.delete('cat')
+    } else {
+      url.searchParams.set('cat', id)
+    }
+    window.history.replaceState(null, '', url.pathname + url.search)
+  }
+
+  const termo = normalizar(busca.trim())
+  const destaqueIds = useMemo(
+    () => new Set(destaques.map((o) => o.id)),
+    [destaques]
   )
-  const comFrete = lista.filter((o) => o.frete).length
+  const mostrarDestaques =
+    ativo === 'todas' && !termo && ordem === 'desconto' && destaques.length > 0
+
+  const grade = useMemo(() => {
+    let base =
+      ativo === 'todas'
+        ? listaOfertas
+        : listaOfertas.filter((o) => o.categoria === ativo)
+
+    if (mostrarDestaques) {
+      base = base.filter((o) => !destaqueIds.has(o.id))
+    }
+
+    if (termo) {
+      const palavras = termo.split(/\s+/).filter(Boolean)
+      base = base.filter((o) => {
+        const alvo = normalizar(o.titulo)
+        return palavras.every((p) => alvo.includes(p))
+      })
+    }
+
+    const ordenada = [...base]
+    if (ordem === 'menor-preco') {
+      ordenada.sort((a, b) => a.preco - b.preco)
+    } else if (ordem === 'frete') {
+      ordenada.sort(
+        (a, b) =>
+          (b.frete ? 1 : 0) - (a.frete ? 1 : 0) ||
+          (pct(b.preco, b.precoAntigo) || 0) -
+            (pct(a.preco, a.precoAntigo) || 0)
+      )
+    } else {
+      ordenada.sort(
+        (a, b) =>
+          (pct(b.preco, b.precoAntigo) || 0) -
+          (pct(a.preco, a.precoAntigo) || 0)
+      )
+    }
+    return ordenada
+  }, [ativo, destaqueIds, mostrarDestaques, ordem, termo])
+
+  const totalExibido = mostrarDestaques ? listaOfertas.length : grade.length
+  const grupoAtual = gruposOfertas.find((g) => g.id === ativo)
+  const titulo =
+    ativo === 'todas' ? 'Todas as ofertas' : grupoAtual ? grupoAtual.nome : 'Ofertas'
 
   return (
     <div className={styles.embed}>
+      <Head>
+        <title>Ofertas do Mercado Livre — Thyago Santos</title>
+        <meta
+          name="description"
+          content={`${statsOfertas.total} ofertas conferidas no Mercado Livre com até ${statsOfertas.maior}% off: tecnologia, cozinha, casa e presentes.`}
+        />
+        <meta
+          property="og:title"
+          content="Ofertas conferidas no Mercado Livre — Thyago Santos"
+        />
+        <meta
+          property="og:description"
+          content={`${statsOfertas.total} ofertas selecionadas com até ${statsOfertas.maior}% off e ${statsOfertas.comFrete} opções com frete grátis.`}
+        />
+        <meta property="og:url" content={SITE + '/ofertas'} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={SITE + '/18157066~2.png'} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Head>
+
       <section className={styles.hero}>
-        <span className={styles.pill}>Edicao fim de ano 2026</span>
+        <span className={styles.pill}>Edição fim de ano 2026</span>
         <h2 className={styles.heroTitle}>
           Presentes que valem <span>o clique</span>
         </h2>
         <p className={styles.heroText}>
-          Presentes, tecnologia, cozinha e casa com desconto conferido no Mercado Livre. Escolha, clique e compre direto na loja.
+          Presentes, tecnologia, cozinha e casa com desconto conferido no
+          Mercado Livre. Escolha, clique e compre direto na loja.
         </p>
         <div className={styles.stats}>
           <span className={styles.stat}>
-            <b>{lista.length}</b> ofertas
+            <b>{statsOfertas.total}</b> ofertas
           </span>
           <span className={styles.stat}>
-            ate <b>{maior}% off</b>
+            até <b>{statsOfertas.maior}% off</b>
           </span>
           <span className={styles.stat}>
-            <b>{comFrete}</b> com frete gratis
+            <b>{statsOfertas.comFrete}</b> com frete grátis
           </span>
         </div>
       </section>
@@ -138,17 +188,17 @@ export default function Ofertas() {
         <button
           type="button"
           aria-pressed={ativo === 'todas'}
-          onClick={() => setAtivo('todas')}
+          onClick={() => selecionarCategoria('todas')}
           className={ativo === 'todas' ? styles.filtroAtivo : styles.filtro}
         >
-          Todas <b>{lista.length}</b>
+          Todas <b>{statsOfertas.total}</b>
         </button>
-        {grupos.map((g) => (
+        {gruposOfertas.map((g) => (
           <button
             key={g.id}
             type="button"
             aria-pressed={ativo === g.id}
-            onClick={() => setAtivo(g.id)}
+            onClick={() => selecionarCategoria(g.id)}
             className={ativo === g.id ? styles.filtroAtivo : styles.filtro}
           >
             {g.nome} <b>{g.itens.length}</b>
@@ -156,7 +206,28 @@ export default function Ofertas() {
         ))}
       </div>
 
-      {ativo === 'todas' && destaques.length ? (
+      <div className={styles.controls}>
+        <input
+          type="search"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Buscar produto ou marca (ex.: JBL, air fryer, smartwatch)..."
+          aria-label="Buscar oferta"
+          className={styles.searchInput}
+        />
+        <select
+          value={ordem}
+          onChange={(e) => setOrdem(e.target.value)}
+          aria-label="Ordenar ofertas"
+          className={styles.sortSelect}
+        >
+          <option value="desconto">Maior desconto</option>
+          <option value="menor-preco">Menor preço</option>
+          <option value="frete">Frete grátis primeiro</option>
+        </select>
+      </div>
+
+      {mostrarDestaques ? (
         <>
           <div className={styles.head}>
             <h3 className={styles.headTitle}>Destaques</h3>
@@ -173,18 +244,36 @@ export default function Ofertas() {
       <div className={styles.head}>
         <h3 className={styles.headTitle}>{titulo}</h3>
         <span className={styles.headNote}>
-          {total} ofertas · atualizado em dez/2026
+          {totalExibido} {totalExibido === 1 ? 'oferta' : 'ofertas'} ·
+          atualizado em dez/2026
         </span>
       </div>
-      <div className={styles.grid}>
-        {grade.map((o) => (
-          <Cartao key={o.id} o={o} />
-        ))}
-      </div>
+
+      {grade.length ? (
+        <div className={styles.grid}>
+          {grade.map((o) => (
+            <Cartao key={o.id} o={o} />
+          ))}
+        </div>
+      ) : (
+        <div className={styles.empty}>
+          <div>Nenhuma oferta encontrada para &ldquo;{busca}&rdquo;.</div>
+          <button
+            type="button"
+            className={styles.clearBtn}
+            onClick={() => {
+              setBusca('')
+              selecionarCategoria('todas')
+            }}
+          >
+            Limpar filtros
+          </button>
+        </div>
+      )}
 
       <p className={styles.nota}>
-        Precos e disponibilidade podem mudar sem aviso. Links de afiliado:
-        voce paga o mesmo e o autor recebe uma pequena comissao.
+        Preços e disponibilidade podem mudar sem aviso. Links de afiliado: você
+        paga o mesmo e o autor recebe uma pequena comissão.
       </p>
     </div>
   )
