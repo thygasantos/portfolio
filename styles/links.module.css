@@ -77,3 +77,31 @@
   .deals { grid-template-columns: 1fr; }
   .title { font-size: 30px; }
 }
+
+/* Sobrescreve o azul e o sublinhado que o tema aplica em .prose a */
+.embed .primary,
+.embed .primary:visited {
+  color: #ffffff;
+  text-decoration: none;
+}
+.embed .ghost,
+.embed .ghost:visited,
+.embed .more,
+.embed .more:visited,
+.embed .social a,
+.embed .social a:visited {
+  color: var(--fg);
+  text-decoration: none;
+}
+.embed .more,
+.embed .more:visited {
+  color: var(--bg);
+}
+.embed .deal,
+.embed .deal:visited {
+  color: inherit;
+  text-decoration: none;
+}
+.embed .shareBtn {
+  color: var(--fg);
+}
