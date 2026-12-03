@@ -59,6 +59,11 @@ const SOCIAIS = [
     href: 'https://instagram.com/thyagomsantos'
   },
   {
+    nome: 'TikTok',
+    nota: '@thyagosantosmg',
+    href: 'https://www.tiktok.com/@thyagosantosmg'
+  },
+  {
     nome: 'X / Twitter',
     nota: '@thyagomsantos',
     href: 'https://twitter.com/thyagomsantos'
