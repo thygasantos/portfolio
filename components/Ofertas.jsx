@@ -149,17 +149,17 @@ export default function Ofertas() {
           content={`${statsOfertas.total} ofertas conferidas no Mercado Livre com até ${statsOfertas.maior}% off: tecnologia, cozinha, casa e presentes.`}
         />
         <meta
-          property="og:title"
+          key="og-title" property="og:title"
           content="Ofertas conferidas no Mercado Livre — Thyago Santos"
         />
         <meta
-          property="og:description"
+          key="og-description" property="og:description"
           content={`${statsOfertas.total} ofertas selecionadas com até ${statsOfertas.maior}% off e ${statsOfertas.comFrete} opções com frete grátis.`}
         />
         <meta property="og:url" content={SITE + '/ofertas'} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={SITE + '/18157066~2.png'} />
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta key="og-image" property="og:image" content={SITE + '/18157066~2.png'} />
+        <meta key="twitter-card" name="twitter:card" content="summary_large_image" />
       </Head>
 
       <section className={styles.hero}>

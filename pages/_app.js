@@ -10,15 +10,15 @@ export default function Nextra({ Component, pageProps }) {
       <Head>
         <meta name="robots" content="follow, index" />
         <meta name="description" content="WEB NEXTJS PORTFÓLIO ." />
-        <meta property="og:site_name" content="Thyago Santos" />
-        <meta property="og:description" content="WEB NEXTJS PORTFÓLIO ." />
-        <meta property="og:title" content="THYAGO SANTOS ." />
-        <meta property="og:image" content="https://thyagosantos.vercel.app/18157066~2.png" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta key="og-site-name" property="og:site_name" content="Thyago Santos" />
+        <meta key="og-description" property="og:description" content="WEB NEXTJS PORTFÓLIO ." />
+        <meta key="og-title" property="og:title" content="THYAGO SANTOS ." />
+        <meta key="og-image" property="og:image" content="https://thyagosantos.vercel.app/18157066~2.png" />
+        <meta key="twitter-card" name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@thyagomsantos" />
-        <meta name="twitter:title" content="THYAGO SANTOS ." />
-        <meta name="twitter:description" content="WEB NEXTJS PORTFÓLIO ." />
-        <meta name="twitter:image" content="https://thyagosantos.vercel.app/18157066~2.png" />
+        <meta key="twitter-title" name="twitter:title" content="THYAGO SANTOS ." />
+        <meta key="twitter-description" name="twitter:description" content="WEB NEXTJS PORTFÓLIO ." />
+        <meta key="twitter-image" name="twitter:image" content="https://thyagosantos.vercel.app/18157066~2.png" />
         <link
           rel="alternate"
           type="application/rss+xml"

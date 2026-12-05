@@ -92,20 +92,20 @@ export default function Links() {
           name="description"
           content="Curadoria de ofertas do Mercado Livre com desconto conferido: tecnologia, casa e presentes. Portfólio de Thyago Santos."
         />
-        <meta property="og:site_name" content="Thyago Santos" />
+        <meta key="og-site-name" property="og:site_name" content="Thyago Santos" />
         <meta
-          property="og:title"
+          key="og-title" property="og:title"
           content="Thyago Santos — ofertas com desconto conferido"
         />
         <meta
-          property="og:description"
+          key="og-description" property="og:description"
           content={`${statsOfertas.total} ofertas selecionadas no Mercado Livre, com até ${statsOfertas.maior}% off e preço anterior para comparar.`}
         />
         <meta property="og:url" content={SHARE} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={SITE + '/18157066~2.png'} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={SITE + '/18157066~2.png'} />
+        <meta key="og-image" property="og:image" content={SITE + '/18157066~2.png'} />
+        <meta key="twitter-card" name="twitter:card" content="summary_large_image" />
+        <meta key="twitter-image" name="twitter:image" content={SITE + '/18157066~2.png'} />
       </Head>
 
       <section className={styles.hero}>
