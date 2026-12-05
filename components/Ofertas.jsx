@@ -56,6 +56,11 @@ function Cartao({ o, big }) {
             <span className={styles.antigo}>{brl(o.precoAntigo)}</span>
           ) : null}
         </div>
+        {o.precoAntigo && o.precoAntigo > o.preco ? (
+          <span className={styles.economia}>
+            Economize {brl(o.precoAntigo - o.preco)}
+          </span>
+        ) : null}
         <span className={styles.cta}>Ver oferta</span>
       </div>
     </a>
@@ -66,6 +71,7 @@ export default function Ofertas() {
   const [ativo, setAtivo] = useState('todas')
   const [busca, setBusca] = useState('')
   const [ordem, setOrdem] = useState('desconto')
+  const [freteGratis, setFreteGratis] = useState(false)
   const [destaques, setDestaques] = useState(poolDestaques.slice(0, 6))
 
   useEffect(() => {
@@ -95,13 +101,17 @@ export default function Ofertas() {
     [destaques]
   )
   const mostrarDestaques =
-    ativo === 'todas' && !termo && ordem === 'desconto' && destaques.length > 0
+    ativo === 'todas' && !termo && !freteGratis && ordem === 'desconto' && destaques.length > 0
 
   const grade = useMemo(() => {
     let base =
       ativo === 'todas'
         ? listaOfertas
         : listaOfertas.filter((o) => o.categoria === ativo)
+
+    if (freteGratis) {
+      base = base.filter((o) => o.frete)
+    }
 
     if (mostrarDestaques) {
       base = base.filter((o) => !destaqueIds.has(o.id))
@@ -133,7 +143,7 @@ export default function Ofertas() {
       )
     }
     return ordenada
-  }, [ativo, destaqueIds, mostrarDestaques, ordem, termo])
+  }, [ativo, destaqueIds, freteGratis, mostrarDestaques, ordem, termo])
 
   const totalExibido = mostrarDestaques ? listaOfertas.length : grade.length
   const grupoAtual = gruposOfertas.find((g) => g.id === ativo)
@@ -184,6 +194,19 @@ export default function Ofertas() {
             <b>{statsOfertas.comFrete}</b> com frete grátis
           </span>
         </div>
+        <div className={styles.heroCtas}>
+          <a className={styles.heroCta} href="#todas-ofertas">
+            Ver todas as ofertas
+          </a>
+          <a
+            className={styles.heroShare}
+            href="https://wa.me/?text=Olha%20essas%20ofertas%20do%20Mercado%20Livre%3A%20https%3A%2F%2Fthyagosantos.vercel.app%2Fofertas"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Compartilhar no WhatsApp
+          </a>
+        </div>
       </section>
 
       <div className={styles.filtros}>
@@ -227,6 +250,14 @@ export default function Ofertas() {
           <option value="menor-preco">Menor preço</option>
           <option value="frete">Frete grátis primeiro</option>
         </select>
+        <label className={styles.freteToggle}>
+          <input
+            type="checkbox"
+            checked={freteGratis}
+            onChange={(e) => setFreteGratis(e.target.checked)}
+          />
+          Só frete grátis
+        </label>
       </div>
 
       {mostrarDestaques ? (
@@ -243,7 +274,7 @@ export default function Ofertas() {
         </>
       ) : null}
 
-      <div className={styles.head}>
+      <div className={styles.head} id="todas-ofertas">
         <h3 className={styles.headTitle}>{titulo}</h3>
         <span className={styles.headNote}>
           {totalExibido} {totalExibido === 1 ? 'oferta' : 'ofertas'} ·
@@ -265,6 +296,7 @@ export default function Ofertas() {
             className={styles.clearBtn}
             onClick={() => {
               setBusca('')
+              setFreteGratis(false)
               selecionarCategoria('todas')
             }}
           >
@@ -275,7 +307,7 @@ export default function Ofertas() {
 
       <p className={styles.nota}>
         Preços e disponibilidade podem mudar sem aviso. Links de afiliado: você
-        paga o mesmo e o autor recebe uma pequena comissão.
+        paga o mesmo e o autor recebe uma pequena comissão. Compra, pagamento e entrega são direto no Mercado Livre.
       </p>
     </div>
   )

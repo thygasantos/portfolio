@@ -72,3 +72,10 @@
 @media (max-width: 560px) {
   .featureRow { grid-template-columns: 1fr; }
 }
+
+.heroCtas { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.heroCta { padding: 11px 18px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 700; text-decoration: none; }
+.heroShare { padding: 11px 18px; border-radius: 999px; border: 1px solid var(--border); color: var(--fg); font-size: 14px; font-weight: 700; text-decoration: none; }
+.economia { margin-top: 4px; font-size: 12px; font-weight: 700; color: #1a7f37; }
+.freteToggle { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.freteToggle input { width: 16px; height: 16px; accent-color: var(--fg); cursor: pointer; }
