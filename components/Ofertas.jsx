@@ -33,6 +33,26 @@ const normalizar = (texto) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
 
+const trackOffer = (o) => {
+  if (typeof window === 'undefined') return
+  if (window.fbq) {
+    window.fbq('trackCustom', 'OfferClick', {
+      content_name: o.titulo,
+      content_category: o.categoria,
+      value: o.preco,
+      currency: 'BRL'
+    })
+  }
+  if (window.ttq) {
+    window.ttq.track('ClickButton', {
+      content_name: o.titulo,
+      content_category: o.categoria,
+      value: o.preco,
+      currency: 'BRL'
+    })
+  }
+}
+
 function Cartao({ o, big }) {
   const d = pct(o.preco, o.precoAntigo)
   return (
@@ -40,6 +60,7 @@ function Cartao({ o, big }) {
       href={o.link}
       target="_blank"
       rel="sponsored nofollow noopener noreferrer"
+      onClick={() => trackOffer(o)}
       className={big ? styles.card + ' ' + styles.big : styles.card}
     >
       <div className={styles.thumb}>
