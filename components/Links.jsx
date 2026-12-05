@@ -105,6 +105,8 @@ export default function Links() {
         <meta property="og:type" content="website" />
         <meta key="og-image" property="og:image" content={SITE + '/18157066~2.png'} />
         <meta key="twitter-card" name="twitter:card" content="summary_large_image" />
+        <meta key="twitter-title" name="twitter:title" content="Thyago Santos — ofertas com desconto conferido" />
+        <meta key="twitter-description" name="twitter:description" content={`${statsOfertas.total} ofertas selecionadas no Mercado Livre, com até ${statsOfertas.maior}% off e preço anterior para comparar.`} />
         <meta key="twitter-image" name="twitter:image" content={SITE + '/18157066~2.png'} />
       </Head>
 

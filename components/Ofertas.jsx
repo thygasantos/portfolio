@@ -160,6 +160,8 @@ export default function Ofertas() {
         <meta property="og:type" content="website" />
         <meta key="og-image" property="og:image" content={SITE + '/18157066~2.png'} />
         <meta key="twitter-card" name="twitter:card" content="summary_large_image" />
+        <meta key="twitter-title" name="twitter:title" content="Ofertas conferidas no Mercado Livre — Thyago Santos" />
+        <meta key="twitter-description" name="twitter:description" content={`${statsOfertas.total} ofertas selecionadas com até ${statsOfertas.maior}% off e ${statsOfertas.comFrete} opções com frete grátis.`} />
       </Head>
 
       <section className={styles.hero}>
