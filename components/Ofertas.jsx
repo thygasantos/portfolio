@@ -94,6 +94,7 @@ export default function Ofertas() {
   const [ordem, setOrdem] = useState('desconto')
   const [freteGratis, setFreteGratis] = useState(false)
   const [destaques, setDestaques] = useState(poolDestaques.slice(0, 6))
+  const [cupomCopiado, setCupomCopiado] = useState(false)
 
   useEffect(() => {
     setDestaques(embaralhar(poolDestaques).slice(0, 6))
@@ -114,6 +115,14 @@ export default function Ofertas() {
       url.searchParams.set('cat', id)
     }
     window.history.replaceState(null, '', url.pathname + url.search)
+  }
+
+  const copiarCupom = async () => {
+    try {
+      await navigator.clipboard.writeText('DESCONTONAHORA')
+      setCupomCopiado(true)
+      window.setTimeout(() => setCupomCopiado(false), 2500)
+    } catch (e) {}
   }
 
   const termo = normalizar(busca.trim())
@@ -228,6 +237,27 @@ export default function Ofertas() {
             Compartilhar no WhatsApp
           </a>
         </div>
+      </section>
+
+      <section className={styles.cupom} aria-label="Cupom de desconto Mercado Livre">
+        <div className={styles.cupomTexto}>
+          <span className={styles.cupomPill}>Cupom da comunidade</span>
+          <strong>+30% OFF pelo meu link</strong>
+          <span className={styles.cupomDetalhe}>
+            Compra mínima de R$ 1 · desconto máximo de R$ 500 · enquanto
+            durarem os estoques. Válido nos produtos participantes — o
+            desconto aparece ao usar o código na compra.
+          </span>
+        </div>
+        <button
+          type="button"
+          className={styles.cupomCodigo}
+          onClick={copiarCupom}
+          aria-label="Copiar código DESCONTONAHORA"
+        >
+          <span className={styles.cupomValor}>DESCONTONAHORA</span>
+          <small>{cupomCopiado ? 'Copiado' : 'Toque para copiar'}</small>
+        </button>
       </section>
 
       <div className={styles.filtros}>
