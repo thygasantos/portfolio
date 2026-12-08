@@ -34,7 +34,7 @@ Já para 500 GB ou 1 TB de trabalho, a diferença de preço diminui e o ganho de
 
 HD externo não gosta de queda nem de trabalhar andando na mochila: o prato pode riscar e você perde tudo. SSD aguenta batida e vibração sem drama — o risco maior é o cabo e o conector, não o armazenamento.
 
-Os dois pedem o mesmo cuidado básico: ejetar com segurança antes de desplugar, não deixar a unidade cheia até a tampa (<10% livre ajuda na saúde do SSD) e manter uma segunda cópia do que é importante. Disco externo — qualquer um — não é backup completo sozinho.
+Os dois pedem o mesmo cuidado básico: ejetar com segurança antes de desplugar, não deixar a unidade cheia até a tampa (menos de 10% livre ajuda na saúde do SSD) e manter uma segunda cópia do que é importante. Disco externo — qualquer um — não é backup completo sozinho.
 
 ## Onde cada um vence
 
