@@ -1,18 +1,18 @@
 ---
-title: "Caixa termica: como escolher para praia, churrasco e trabalho"
+title: "Caixa térmica: como escolher para praia, churrasco e trabalho"
 date: 2026/12/08
-description: "Tamanho em litros, tempo gelado, alca e tampa: compare caixa termica, garrafa e copo termico e escolha pelo seu uso no verao."
+description: "Tamanho em litros, tempo gelado, alça e tampa: compare caixa térmica, garrafa e copo térmico e escolha pelo seu uso no verão."
 tag: casa
 author: Thyago Santos
 ---
 
-# Caixa termica: como escolher para praia, churrasco e trabalho
+# Caixa térmica: como escolher para praia, churrasco e trabalho
 
 Verão chegando, gelo derretendo antes do meio-dia e bebida morna no churrasco. A caixa térmica certa resolve isso sem ocupar o porta-malas inteiro — mas o tamanho ideal muda totalmente entre um dia de praia, uma semana de trabalho na rua e o trajeto de moto.
 
 ## Veredito rápido
 
-- **Praia e churrasco para poucas pessoas:** caixa térmica de 12 litros já atende bem, com espaço para latas, gelo e um petisCO pequeno.
+- **Praia e churrasco para poucas pessoas:** caixa térmica de 12 litros já atende bem, com espaço para latas, gelo e um petisco pequeno.
 - **Dia inteiro com a família:** modelo maior, na faixa de 30 litros, acompanhado de garrafa térmica para água e café.
 - **Trabalho na rua, moto ou carro:** garrafa térmica de 900 ml e copo térmico grande resolvem sem precisar de caixa.
 
