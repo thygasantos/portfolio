@@ -119,7 +119,7 @@ export default function Ofertas() {
 
   const copiarCupom = async () => {
     try {
-      await navigator.clipboard.writeText('DESCONTONAHORA')
+      await navigator.clipboard.writeText('OFERTAS35')
       setCupomCopiado(true)
       window.setTimeout(() => setCupomCopiado(false), 2500)
     } catch (e) {}
@@ -242,7 +242,7 @@ export default function Ofertas() {
       <section className={styles.cupom} aria-label="Cupom de desconto Mercado Livre">
         <div className={styles.cupomTexto}>
           <span className={styles.cupomPill}>Cupom da comunidade</span>
-          <strong>+30% OFF pelo meu link</strong>
+          <strong>+35% OFF pelo meu link</strong>
           <span className={styles.cupomDetalhe}>
             Compra mínima de R$ 1 · desconto máximo de R$ 500 · enquanto
             durarem os estoques. Válido nos produtos participantes — o
@@ -253,9 +253,9 @@ export default function Ofertas() {
           type="button"
           className={styles.cupomCodigo}
           onClick={copiarCupom}
-          aria-label="Copiar código DESCONTONAHORA"
+          aria-label="Copiar código OFERTAS35"
         >
-          <span className={styles.cupomValor}>DESCONTONAHORA</span>
+          <span className={styles.cupomValor}>OFERTAS35</span>
           <small>{cupomCopiado ? 'Copiado' : 'Toque para copiar'}</small>
         </button>
       </section>
