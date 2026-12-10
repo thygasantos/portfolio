@@ -4,10 +4,12 @@ Portfólio pessoal de Thyago Santos, com página de ofertas de afiliado do Merca
 
 Site no ar: [thyagosantos.vercel.app](https://thyagosantos.vercel.app)
 
+Edição atual (dez/2026): **600 ofertas** com até **90% off** e **385 com frete grátis**, revisadas por categoria.
+
 ## Páginas
 
 - **Início** (`/`) — apresentação pessoal e links principais.
-- **Ofertas** (`/ofertas`) — vitrine de ofertas de afiliado do Mercado Livre conferidas por categoria (cozinha, iluminação, casa, tecnologia, beleza, moda, ferramentas), com busca, filtros por categoria e por frete grátis, ordenação por desconto/preço e atalho para compartilhar no WhatsApp. A compra é feita direto no Mercado Livre.
+- **Ofertas** (`/ofertas`) — vitrine de ofertas de afiliado do Mercado Livre conferidas por categoria (cozinha, iluminação, casa, tecnologia, beleza, moda, ferramentas), com busca, filtros por categoria e por frete grátis, ordenação por desconto/preço e atalho para compartilhar no WhatsApp. A compra é feita direto no Mercado Livre. Inclui o bloco do cupom da comunidade **OFERTAS35 (+35% OFF)** — válido só nos produtos participantes (mínimo de R$ 1, máximo de R$ 500, enquanto durarem os estoques). Os links são de afiliado: você paga o mesmo preço da loja e o autor recebe uma pequena comissão; preços e disponibilidade podem mudar.
 - **Blog** (`/posts`) — guias práticos de compra no estilo "como escolher", cobrindo tecnologia (cabos USB-C, power banks, smartwatch, fones, teclados), cozinha (airfryer, panelas), casa (iluminação solar, aspirador vertical) e compras no Mercado Livre.
 - **Links** (`/links`) — página agregadora com os principais links e redes sociais.
 
@@ -95,6 +97,8 @@ Edite `data/ofertas.json`. Cada oferta tem título, preço atual, preço antigo,
 - GitHub: [@thygasantos](https://github.com/thygasantos)
 - Twitter/X: [@thyagomsantos](https://twitter.com/thyagomsantos)
 - Instagram: [@thyagomsantos](https://instagram.com/thyagomsantos)
+- Facebook: [Thyago Santos](https://www.facebook.com/thyagosantos23/)
+- TikTok: [@thyagosantosmg](https://www.tiktok.com/@thyagosantosmg)
 
 ## Licença
 
