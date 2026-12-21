@@ -3,6 +3,7 @@ import Head from 'next/head'
 import Script from 'next/script'
 import { useEffect } from 'react'
 import { useRouter } from 'next/router'
+import { Analytics } from '@vercel/analytics/react'
 
 import '../styles/main.css'
 
@@ -66,6 +67,7 @@ export default function Nextra({ Component, pageProps }) {
         <img height="1" width="1" style={{ display: 'none' }} src="https://www.facebook.com/tr?id=1527993999380475&ev=PageView&noscript=1" alt="" />
       </noscript>
       <Component {...pageProps} />
+      <Analytics />
     </>
   )
 }
