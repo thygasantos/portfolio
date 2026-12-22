@@ -4,6 +4,7 @@ import Script from 'next/script'
 import { useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 
 import '../styles/main.css'
 
@@ -68,6 +69,7 @@ export default function Nextra({ Component, pageProps }) {
       </noscript>
       <Component {...pageProps} />
       <Analytics />
+      <SpeedInsights route={router.pathname} />
     </>
   )
 }
