@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "gray-matter": "^4.0.2",
     "next": "12.1.0",
     "nextra": "^2.0.0-beta.5",
